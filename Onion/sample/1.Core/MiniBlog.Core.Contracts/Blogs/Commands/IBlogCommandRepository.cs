@@ -1,4 +1,4 @@
-﻿using MiniBlog.Core.Domain.Blogs.Entities;
+﻿using MiniBlog.Core.Domain.Aggregates.Blogs.Entities;
 using Zamin.Core.Contracts.Data.Commands;
 
 namespace MiniBlog.Core.Contracts.Blogs.Commands;

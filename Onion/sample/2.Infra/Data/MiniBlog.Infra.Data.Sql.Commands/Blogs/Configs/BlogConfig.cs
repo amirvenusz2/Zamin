@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using MiniBlog.Core.Domain.Blogs.Entities;
+using MiniBlog.Core.Domain.Aggregates.Blogs.Entities;
 
 namespace MiniBlog.Infra.Data.Sql.Commands.Blogs.Configs;
 
