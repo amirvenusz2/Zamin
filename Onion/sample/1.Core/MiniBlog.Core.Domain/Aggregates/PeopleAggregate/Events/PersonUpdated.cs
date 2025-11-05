@@ -3,5 +3,5 @@
 namespace MiniBlog.Core.Domain.Aggregates.PeopleAggregate.Events;
 
 public record PersonUpdated(Guid BusinessId,
-    string Title,
-    string Description) : IDomainEvent;
+    string FirstName,
+    string LastName) : IDomainEvent;

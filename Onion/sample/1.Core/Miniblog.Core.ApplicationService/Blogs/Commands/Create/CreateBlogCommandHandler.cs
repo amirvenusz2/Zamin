@@ -1,5 +1,6 @@
 ﻿using MiniBlog.Core.Contracts.Blogs.Commands;
 using MiniBlog.Core.Domain.Aggregates.Blogs.Entities;
+using MiniBlog.Core.RequestResponse.Advertisements.Commands.Create;
 using MiniBlog.Core.RequestResponse.Blogs.Commands.Create;
 using Zamin.Core.ApplicationServices.Commands;
 using Zamin.Core.RequestResponse.Commands;

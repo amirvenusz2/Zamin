@@ -3,6 +3,7 @@ using MiniBlog.Core.Domain.Aggregates.PostAggregate.Entities;
 using MiniBlog.Core.Domain.Aggregates.TicketAggregate.Entities;
 using MiniBlog.Core.Domain.Aggregates.TransactionAggregate.Entities;
 using MiniBlog.Core.Domain.Aggregates.UserMediaAggregate.Entities;
+using MiniBlog.Core.Domain.Common.Helper;
 using Zamin.Core.Domain.Entities;
 
 namespace MiniBlog.Core.Domain.Aggregates.PeopleAggregate.Entities
@@ -13,6 +14,7 @@ namespace MiniBlog.Core.Domain.Aggregates.PeopleAggregate.Entities
         public string LastName { get; set; }
         public string UserName { get; private set; }
         public string Email { get; private set; }
+        public string Balance { get; set; }
 
         private List<Post> _posts = new();
         public IReadOnlyList<Post> Posts => _posts;
@@ -40,14 +42,27 @@ namespace MiniBlog.Core.Domain.Aggregates.PeopleAggregate.Entities
         {
             UserName = userName;
             Email = email;
+           // Balance = CryptoHelper.EncryptString("0.00", "@z2300979438");
             AddEvent(new PersonCreated(BusinessId.Value, UserName, Email));
         }
 
-        public void Update(string userName, string email)
+        public void Update(string firstName, string lastName)
         {
-            UserName = userName;
-            Email = email;
-            AddEvent(new PersonUpdated(BusinessId.Value, UserName, Email));
+            FirstName = firstName;
+            LastName = lastName;
+            AddEvent(new PersonUpdated(BusinessId.Value, FirstName, LastName));
         }
+       
+
+        public void UpdateBalance(string newBalance)
+        {
+            // var current = GetDecryptedBalance(key);
+            // var updated = current + delta;
+            // Balance = CryptoHelper.EncryptString(updated.ToString("F2"), key);
+            Balance = newBalance;
+        }
+
+
+       
     }
 }

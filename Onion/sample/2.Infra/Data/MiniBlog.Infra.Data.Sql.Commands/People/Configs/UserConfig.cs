@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MiniBlog.Core.Domain.Aggregates.PeopleAggregate.Entities;
+using Zamin.Infra.Data.Sql.Commands.Extensions;
 
 namespace MiniBlog.Infra.Data.Sql.Commands.People.Configs
 {
@@ -35,7 +36,7 @@ namespace MiniBlog.Infra.Data.Sql.Commands.People.Configs
             builder.Property(x => x.IsActive)
                 .HasDefaultValue(true);
 
-             
+            builder.AddRowVersionShadowProperty();
 
             // Relationships
             builder.HasMany(x => x.Posts)

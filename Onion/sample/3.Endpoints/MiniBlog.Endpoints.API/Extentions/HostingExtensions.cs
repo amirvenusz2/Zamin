@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.EntityFrameworkCore;
+//using MiniBlog.Core.ApplicationService.Posts.PostRepository;
 using MiniBlog.Endpoints.API.CustomDecorators;
 using MiniBlog.Endpoints.API.Extentions.DependencyInjection.Swaggers.Extentions;
 using MiniBlog.Infra.Data.Sql.Commands.Common;
 using MiniBlog.Infra.Data.Sql.Queries.Common;
+using MongoDB.Driver;
 using Serilog;
 using Zamin.Core.ApplicationServices.Commands;
 using Zamin.Core.ApplicationServices.Events;
@@ -31,6 +33,7 @@ public static class HostingExtensions
         //microsoft
         builder.Services.AddEndpointsApiExplorer();
 
+        builder.Services.AddHttpContextAccessor();
         //zamin
         builder.Services.AddZaminWebUserInfoService(configuration, "WebUserInfo", true);
 
@@ -49,6 +52,8 @@ public static class HostingExtensions
         //zamin
         builder.Services.AddZaminAutoMapperProfiles(configuration, "AutoMapper");
 
+        builder.Configuration
+            .AddUserSecrets<Program>();
         //zamin
         builder.Services.AddZaminInMemoryCaching();
         //builder.Services.AddZaminSqlDistributedCache(configuration, "SqlDistributedCache");
@@ -62,6 +67,25 @@ public static class HostingExtensions
         //QueryDbContext
         builder.Services.AddDbContext<MiniblogQueryDbContext>(
             c => c.UseSqlServer(configuration.GetConnectionString("QueryDb_ConnectionString")));
+
+        //builder.Services.AddSingleton<IMongoClient>(sp =>
+        //{
+        //    var connectionString = "mongodb://localhost:27017"; // یا از appsettings.json بخوان
+        //    return new MongoClient(connectionString);
+        //});
+
+        //builder.Services.AddScoped<IMongoDatabase>(sp =>
+        //{
+        //    var client = sp.GetRequiredService<IMongoClient>();
+        //    return client.GetDatabase("MiniBlogQueryDb"); // اسم دیتابیس MongoDB
+        //});
+
+        //builder.Services.AddScoped<PostQueryRepository>();
+        //using (var scope = builder.Services.BuildServiceProvider().CreateScope())
+        //{
+        //    var mongoDatabase = scope.ServiceProvider.GetRequiredService<IMongoDatabase>();
+        //    Task.Run(async () => await MongoInitializer.InitializeAsync(mongoDatabase)).GetAwaiter().GetResult();
+        //}
 
         //PollingPublisher
         //builder.Services.AddZaminPollingPublisherDalSql(configuration, "PollingPublisherSqlStore");

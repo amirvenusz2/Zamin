@@ -5,6 +5,7 @@ using MiniBlog.Core.Domain.Aggregates.PeopleAggregate.Entities;
 using MiniBlog.Core.Domain.Aggregates.PostAggregate.Events;
 using MiniBlog.Core.Domain.Aggregates.PostRuleAggregate.Entities;
 using MiniBlog.Core.Domain.Aggregates.SponsorRequestAggregate.Entities;
+using MiniBlog.Core.Domain.Common.Enums;
 using MiniBlog.Core.Domain.Entities.MediaEntities.Entities;
 using MiniBlog.Core.Domain.Entities.UserArchiveEntities;
 using MiniBlog.Core.Domain.Entities.ViewedPostEntities;
@@ -19,7 +20,10 @@ namespace MiniBlog.Core.Domain.Aggregates.PostAggregate.Entities
         public long UserId { get; private set; }
         public long CategoryId { get; private set; }
         public long LanguageId { get; private set; }
-
+        public PostType Type { get; private set; }
+        public bool IsActive { get; private set; }
+        public decimal Rank { get; private set; }
+        public int VisitCount { get; set; }
         public Person User { get; private set; }
         public Category Category { get; private set; }
         public Language Language { get; private set; }
@@ -37,16 +41,19 @@ namespace MiniBlog.Core.Domain.Aggregates.PostAggregate.Entities
         private PostRule? _rule;
         public PostRule? Rule => _rule;
         private Post() { }
-        public static Post Create(string title, string content, long userId, long categoryId, long languageId)
-            => new(title, content, userId, categoryId, languageId);
+        public static Post Create(string title, string content, long userId, long categoryId, long languageId,PostType postType
+            ,bool isActive)
+            => new(title, content, userId, categoryId, languageId,postType,isActive);
 
-        public Post(string title, string content, long userId, long categoryId, long languageId)
+        public Post(string title, string content, long userId, long categoryId, long languageId, PostType postType, bool isActive)
         {
             Title = title;
             Content = content;
             UserId = userId;
             CategoryId = categoryId;
             LanguageId = languageId;
+            Type = postType;
+            IsActive = isActive;
             AddEvent(new PostCreated(BusinessId.Value, Title));
         }
 
@@ -56,8 +63,17 @@ namespace MiniBlog.Core.Domain.Aggregates.PostAggregate.Entities
             Content = content;
             AddEvent(new PostUpdated(BusinessId.Value, Title));
         }
-        public void AddView(long viewerId) => _views.Add(new ViewedPost(Id, viewerId));
+        public void AddView(long viewerId)
+        {
+            // بررسی اینکه آیا قبلاً دیده شده یا نه
+            if (_views.Any(v => v.UserId == viewerId))
+                return; // کاربر قبلاً این پست را دیده، پس هیچ کاری نکن
 
+            _views.Add(new ViewedPost(Id, viewerId));
+            IncrementViewCount();
+        }
+
+        public void IncrementViewCount()=>VisitCount++;
         public void DefineRule(decimal viewerPercent, decimal ownerPercent)
         {
             _rule = new PostRule(Id, viewerPercent, ownerPercent);

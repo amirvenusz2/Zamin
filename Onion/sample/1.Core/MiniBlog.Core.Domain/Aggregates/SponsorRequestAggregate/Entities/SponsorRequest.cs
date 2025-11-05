@@ -1,6 +1,7 @@
 ﻿using MiniBlog.Core.Domain.Aggregates.PeopleAggregate.Entities;
 using MiniBlog.Core.Domain.Aggregates.PostAggregate.Entities;
 using MiniBlog.Core.Domain.Aggregates.SponsorRequestAggregate.Events;
+using MiniBlog.Core.Domain.Common.Enums;
 using Zamin.Core.Domain.Entities;
 using Zamin.Core.Domain.ValueObjects;
 
@@ -32,11 +33,6 @@ namespace MiniBlog.Core.Domain.Aggregates.SponsorRequestAggregate.Entities
         public void Reject() { Status = SponsorRequestStatus.Rejected; }
     }
 
-    public enum SponsorRequestStatus
-    {
-        Pending,
-        Approved,
-        Rejected
-    }
+    
 
 }

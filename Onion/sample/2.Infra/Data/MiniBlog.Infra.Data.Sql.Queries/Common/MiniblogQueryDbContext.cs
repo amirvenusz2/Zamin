@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
+
 using MiniBlog.Infra.Data.Sql.Queries.Blogs;
+using MiniBlog.Infra.Data.Sql.Queries.Posts;
 using Zamin.Infra.Data.Sql.Queries;
 
 namespace MiniBlog.Infra.Data.Sql.Queries.Common
@@ -12,6 +14,7 @@ namespace MiniBlog.Infra.Data.Sql.Queries.Common
         }
 
         public virtual DbSet<Blog> Blogs { get; set; } = null!;
+        public virtual DbSet<Post> Posts { get; set; } = null!;
         public virtual DbSet<OutBoxEventItem> OutBoxEventItems { get; set; } = null!;
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)

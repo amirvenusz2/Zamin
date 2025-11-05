@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MiniBlog.Core.RequestResponse.Advertisements.Commands.Create;
 using MiniBlog.Core.RequestResponse.Blogs.Commands.AddBlogPost;
 using MiniBlog.Core.RequestResponse.Blogs.Commands.AddPost;
 using MiniBlog.Core.RequestResponse.Blogs.Commands.Create;
@@ -7,6 +8,7 @@ using MiniBlog.Core.RequestResponse.Blogs.Commands.DeleteGraph;
 using MiniBlog.Core.RequestResponse.Blogs.Commands.RemovePost;
 using MiniBlog.Core.RequestResponse.Blogs.Commands.Update;
 using MiniBlog.Core.RequestResponse.Blogs.Queries.GetById;
+using MiniBlog.Core.RequestResponse.Posts.Queries.GetById;
 using Zamin.EndPoints.Web.Controllers;
 
 namespace MiniBlog.Endpoints.API.Blogs

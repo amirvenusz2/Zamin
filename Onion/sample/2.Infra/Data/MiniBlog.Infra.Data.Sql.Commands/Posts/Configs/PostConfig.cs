@@ -33,8 +33,12 @@ namespace MiniBlog.Infra.Data.Sql.Commands.Posts.Configs
 
             builder.Property(x => x.LanguageId)
                 .IsRequired();
-
-            
+            builder.Property(s => s.Type)
+                .IsRequired();
+            builder.Property(x => x.IsActive)
+               .HasDefaultValue(false);
+            builder.Property(s => s.Rank)
+                .HasColumnType("decimal(18,2)");
 
             // Relationships
             builder.HasOne(x => x.User)

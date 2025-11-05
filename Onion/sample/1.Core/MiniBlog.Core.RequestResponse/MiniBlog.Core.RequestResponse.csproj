@@ -7,11 +7,59 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Posts\Queries\PostReadModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+    <PackageReference Include="MongoDB.Bson" Version="3.5.0" />
     <PackageReference Include="Zamin.Extensions.Translations.Abstractions" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\2.Core\Zamin.Core.RequestResponse\Zamin.Core.RequestResponse.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Advertisements\Commands\Delete\" />
+    <Folder Include="Advertisements\Commands\Update\" />
+    <Folder Include="Advertisements\Queries\" />
+    <Folder Include="AppSettings\Commands\Update\" />
+    <Folder Include="AppSettings\Queries\" />
+    <Folder Include="Categorys\Commands\Create\" />
+    <Folder Include="Categorys\Commands\Update\" />
+    <Folder Include="Categorys\Queries\" />
+    <Folder Include="Languages\Commands\Create\" />
+    <Folder Include="Languages\Commands\Update\" />
+    <Folder Include="Languages\Queries\" />
+    <Folder Include="NewestPosts\Commands\Create\" />
+    <Folder Include="NewestPosts\Commands\Delete\" />
+    <Folder Include="NewestPosts\Commands\Update\" />
+    <Folder Include="NewestPosts\Queries\" />
+    <Folder Include="People\Commands\Create\" />
+    <Folder Include="People\Commands\Delete\" />
+    <Folder Include="People\Commands\Update\" />
+    <Folder Include="People\Queries\" />
+    <Folder Include="PostRules\Commands\Create\" />
+    <Folder Include="PostRules\Commands\Update\" />
+    <Folder Include="PostRules\Queries\" />
+    <Folder Include="Posts\Commands\Delete\" />
+    <Folder Include="Posts\Commands\Update\" />
+    <Folder Include="SponsorRequests\Commands\Create\" />
+    <Folder Include="SponsorRequests\Commands\Delete\" />
+    <Folder Include="SponsorRequests\Commands\Update\" />
+    <Folder Include="SponsorRequests\Queries\" />
+    <Folder Include="Tickets\Commands\Create\" />
+    <Folder Include="Tickets\Commands\Delete\" />
+    <Folder Include="Tickets\Commands\Update\" />
+    <Folder Include="Tickets\Queries\" />
+    <Folder Include="Transactions\Commands\Create\" />
+    <Folder Include="Transactions\Commands\Update\" />
+    <Folder Include="Transactions\Queries\" />
+    <Folder Include="UserMedias\Commands\Create\" />
+    <Folder Include="UserMedias\Commands\Delete\" />
+    <Folder Include="UserMedias\Commands\Update\" />
+    <Folder Include="UserMedias\Queries\" />
   </ItemGroup>
 
 </Project>
